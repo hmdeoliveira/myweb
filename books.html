@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo Geral de Obras Publicadas — Hélio Magalhães de Oliveira</title>
+  <meta name="description" content="Catálogo bibliográfico completo de Hélio Magalhães de Oliveira: Engenharia, Telecomunicações, Ciência, Genealogia, Música, Poesia, Retórica e Literatura Infantil.">
+  <meta name="author" content="Hélio Magalhães de Oliveira">
+  <style>
+    :root {
+      --bg-color: #f8f7f4;
+      --card-bg: #ffffff;
+      --text-main: #242322;
+      --text-muted: #5a5652;
+      --accent-primary: #1a3b5c;
+      --accent-secondary: #8c4314;
+      --accent-amazon: #232f3e;
+      --accent-amazon-border: #ff9900;
+      --accent-gold: #a67c37;
+      --border-color: #e2ddd5;
+      --pill-bg: #f0ede6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    header h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.2rem;
+      color: var(--accent-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .nav-back {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--accent-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav-back:hover {
+      text-decoration: underline;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 3rem;
+      padding: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+    }
+
+    .toc-nav a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      background: var(--pill-bg);
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .toc-nav a:hover {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .category-section {
+      margin-bottom: 3.5rem;
+    }
+
+    .category-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.6rem;
+      color: var(--accent-primary);
+      border-bottom: 2px solid var(--accent-gold);
+      padding-bottom: 0.45rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .category-count {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .book-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+    }
+
+    .book-number {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .book-card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      line-height: 1.38;
+      color: var(--text-main);
+      margin-bottom: 0.9rem;
+    }
+
+    .meta-list {
+      list-style: none;
+      font-size: 0.88rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .meta-list li {
+      padding: 0.3rem 0;
+      border-bottom: 1px dashed var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .meta-list li:last-child {
+      border-bottom: none;
+    }
+
+    .meta-label {
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .meta-value {
+      text-align: right;
+    }
+
+    .isbn-code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-weight: 600;
+    }
+
+    .keywords {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      font-style: italic;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .btn-access {
+      display: block;
+      text-align: center;
+      padding: 0.6rem 0.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.84rem;
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-access:hover {
+      background-color: #122a42;
+    }
+
+    .btn-amazon {
+      background-color: var(--accent-amazon);
+      border-bottom: 3px solid var(--accent-amazon-border);
+      color: #ffffff;
+    }
+
+    .btn-amazon:hover {
+      background-color: #37475a;
+    }
+
+    .btn-estante {
+      background-color: #5b2c6f;
+      border-bottom: 3px solid #af7ac5;
+      color: #ffffff;
+    }
+
+    .btn-estante:hover {
+      background-color: #4a235a;
+    }
+
+    .btn-archive {
+      background-color: #2e3b4e;
+      border-bottom: 3px solid #7f8c8d;
+      color: #ffffff;
+    }
+
+    .btn-archive:hover {
+      background-color: #1c2833;
+    }
+
+    .btn-openlibrary {
+      background-color: #21618c;
+      border-bottom: 3px solid #5dade2;
+      color: #ffffff;
+    }
+
+    .btn-openlibrary:hover {
+      background-color: #1b4f72;
+    }
+
+    .btn-agbook {
+      background-color: #1e6b52;
+      border-bottom: 3px solid #58d68d;
+      color: #ffffff;
+    }
+
+    .btn-agbook:hover {
+      background-color: #145a32;
+    }
+
+    .btn-skoob {
+      background-color: #1f6fa8;
+      border-bottom: 3px solid #7fb3d5;
+      color: #ffffff;
+    }
+
+    .btn-skoob:hover {
+      background-color: #175480;
+    }
+
+    .btn-ed2 {
+      background-color: var(--accent-secondary);
+    }
+
+    .btn-ed2:hover {
+      background-color: #6e340e;
+    }
+
+    .edition-sublabel {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 0.35rem;
+    }
+
+    .catalog-summary {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .summary-badge {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .summary-badge.secondary {
+      background-color: var(--accent-secondary);
+    }
+
+    .abnt-citation {
+      background-color: #f4f2ed;
+      border-left: 3px solid var(--accent-gold);
+      padding: 0.65rem 0.8rem;
+      margin-bottom: 1.1rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.79rem;
+      line-height: 1.48;
+      color: #3a3734;
+    }
+
+    .abnt-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    .abnt-citation strong {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--accent-primary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <!-- Dados Estruturados Schema.org (24 obras / 26 ISBNs) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Book", "name": "Análise de Sinais para Engenheiros: Uma Abordagem via Wavelets", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2007", "isbn": "978-85-7452-283-8", "numberOfPages": 268, "publisher": { "@type": "Organization", "name": "Brasport Livros" } },
+      { "@type": "Book", "name": "Análise de Fourier e Wavelets: Sinais Estacionários e Não Estacionários", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2007", "isbn": "978-85-7315-417-7", "numberOfPages": 342, "publisher": { "@type": "Organization", "name": "Editora Universitária - UFPE" } },
+      { "@type": "Book", "name": "Engenharia de Telecomunicações", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2013", "isbn": "978-65-01-61987-3", "numberOfPages": 689, "publisher": { "@type": "Organization", "name": "Departamento de Eletrônica e Sistemas - UFPE / Iranildo Mendonça" } },
+      { "@type": "Book", "name": "Pharmaceutical Nanotechnology: A Webfestschrift in Honor of Professor Santos-Magalhães", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2026", "isbn": "978-65-02-00118-9", "numberOfPages": 64, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Teoria da Informação (e-book: Notas de Aula)", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2026", "isbn": "978-65-01-99408-6", "numberOfPages": 939, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Família Magalhães", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2024", "isbn": "978-65-01-03066-1", "numberOfPages": 40, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Os Magalhães Porto em Pernambuco: Navegando nos Mares das Descobertas Genealógicas", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2024", "isbn": "978-65-00-27564-3", "numberOfPages": 127, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Rodrigues do Nascimento: Genealogia Familiar (Pajeú)", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2024", "isbn": "978-65-01-05235-9", "numberOfPages": 81, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Árvore de Costados: Ascendência Direta — Hélio Magalhães de Oliveira", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2025", "isbn": "978-65-01-32873-7", "numberOfPages": 135, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Coleção de Músicas — Vol. 1: Obras e Letras", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2026", "isbn": "978-65-02-29485-7", "numberOfPages": 40, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Coleção de Músicas — Vol. 2: Obras e Letras", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2026", "isbn": "978-65-02-36736-0", "numberOfPages": 49, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Canzoni Italiane (Coleção de Músicas — Vol. 3: Obras e Letras)", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2026", "isbn": "978-65-02-39716-9", "numberOfPages": 34, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Coleção de Músicas — Vol. 4: Inteligência Artificial", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2026", "isbn": "978-65-02-44762-8", "numberOfPages": 59, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Coleção de Músicas — Vol. 5: Obras e Letras", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2026", "isbn": "978-65-02-47109-8", "numberOfPages": 53, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Coleção de Músicas — Vol. 6: Obras e Letras", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2026", "isbn": "978-65-02-55976-5", "numberOfPages": 41, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Cantata Épica aos Navegadores Lusitanos: Ode Sinfônica em Três Movimentos com Prólogo e Epílogo", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2026", "isbn": "978-65-02-47636-9", "numberOfPages": 26, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Alocuções Panegíricas aos Formandos em Engenharia do Centro de Tecnologia e Geociências da UFPE", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2015", "isbn": "978-65-01-98840-5", "numberOfPages": 69, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Coletânea de Percepções Nostálgicas Extemporâneas", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2026", "isbn": "978-65-02-16398-6", "numberOfPages": 34, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Petit Florilège Luso-Brésilien: Anthologie Personnelle de Poésie Luso-Brésilienne", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2026", "isbn": "978-65-02-00421-0", "numberOfPages": 61, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "A Tópica: O Labirinto de Mármore e Afeto", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "datePublished": "2026", "isbn": "978-65-01-95821-7", "numberOfPages": 94, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Arte da Réplica Implacável: O Arsenal Retórico para Silenciar a Arrogância com Civilidade e Estilo", "author": [ { "@type": "Person", "name": "Rafaël Rodrigues de Oliveira Magalhães" }, { "@type": "Person", "name": "Hélio Magalhães de Oliveira" } ], "datePublished": "2026", "isbn": "978-65-02-55517-0", "numberOfPages": 60, "publisher": { "@type": "Organization", "name": "Florilégio da Ironia Erudita" }, "sameAs": [ "https://hmdeoliveira.github.io/home/arte-da-replica-implacavel", "https://clubedeautores.com.br/livro/a-arte-da-replica-implacavel", "https://agbook.com.br/livro/a-arte-da-replica-implacavel", "https://www.skoob.com.br/pt/book/122721790" ] },
+      { "@type": "Book", "name": "Histórias Infantis: Os Patinhos e o Crocodilo Mau e Outros Contos (1ª Edição)", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "bookEdition": "1ª Edição", "datePublished": "2025", "isbn": "978-65-01-59757-7", "numberOfPages": 49, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Histórias Infantis: Os Patinhos e o Crocodilo Mau e Outros Contos (2ª Edição)", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "bookEdition": "2ª Edição", "datePublished": "2026", "isbn": "978-65-02-55501-9", "numberOfPages": 49, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Histórias Infantis: O Besouro Cascudo, o Dragão e o Filho do Ferreiro e Outros Contos (1ª Edição)", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "bookEdition": "1ª Edição", "datePublished": "2026", "isbn": "978-65-01-98278-6", "numberOfPages": 76, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Histórias Infantis: O Besouro Cascudo, o Dragão e o Filho do Ferreiro e Outros Contos (2ª Edição)", "author": { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, "bookEdition": "2ª Edição", "datePublished": "2026", "isbn": "978-65-02-55483-8", "numberOfPages": 76, "publisher": { "@type": "Organization", "name": "Clube de Autores" } },
+      { "@type": "Book", "name": "Canções Infantis para o livro O Besouro Cascudo, O Dragão e o Filho do Ferreiro e Outros Contos", "author": [ { "@type": "Person", "name": "Wanessa Batista Magalhães" }, { "@type": "Person", "name": "Hélio Magalhães de Oliveira" }, { "@type": "Organization", "name": "Mureka AI" } ], "bookEdition": "1ª Edição", "datePublished": "2026", "isbn": "978-65-02-55577-4", "numberOfPages": 51, "publisher": { "@type": "Organization", "name": "Clube de Autores" } }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Obras Publicadas</h1>
+      <p>Catálogo Bibliográfico — <strong>Hélio Magalhães de Oliveira</strong></p>
+      <div class="catalog-summary" aria-label="Resumo quantitativo do catálogo">
+        <span class="summary-badge">Total: 24 obras publicadas</span>
+        <span class="summary-badge secondary">26 edições / registros ISBN</span>
+      </div>
+      <div>
+        <a href="index.html" class="nav-back">&larr; Voltar à página inicial</a>
+      </div>
+    </header>
+
+    <nav class="toc-nav" aria-label="Navegação por áreas temáticas">
+      <a href="#engenharia">1. Engenharia e Ciência (5)</a>
+      <a href="#genealogia">2. Genealogia (4)</a>
+      <a href="#musica">3. Música e Obras Líricas (7)</a>
+      <a href="#literatura">4. Poesia, Literatura e Retórica (5)</a>
+      <a href="#infantil">5. Literatura Infantil (3)</a>
+    </nav>
+
+    <main>
+      <!-- SEÇÃO 1: ENGENHARIA, TELECOMUNICAÇÕES E CIÊNCIA -->
+      <section id="engenharia" class="category-section">
+        <h2 class="category-title">1. Engenharia, Telecomunicações e Ciência <span class="category-count">5 obras</span></h2>
+        <div class="books-grid">
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 01 • 2007</div>
+              <h3>Análise de Sinais para Engenheiros: Uma Abordagem via Wavelets</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Rio de Janeiro: Brasport, 2007</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">268 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-85-7452-283-8</span></li>
+              </ul>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Análise de sinais para engenheiros</strong>: uma abordagem via wavelets. 1. ed. Rio de Janeiro: Brasport, 2007. 268 p. ISBN 978-85-7452-283-8.
+              </div>
+            </div>
+            <div class="btn-group">
+            <a href="https://www.sbrt.org.br/livros.html" target="_blank" rel="noopener noreferrer" class="btn-access btn-openlibrary"> Série SBrT-Elsevier </a>
+            <a href="https://www.amazon.com.br/s?k=9788574522838" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Ver na Amazon Brasil</a>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 02 • 2007</div>
+              <h3>Análise de Fourier e Wavelets: Sinais Estacionários e Não Estacionários</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Recife: Ed. Universitária UFPE, 2007</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">342 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-85-7315-417-7</span></li>
+              </ul>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Análise de Fourier e wavelets</strong>: sinais estacionários e não estacionários. 1. ed. Recife: Ed. Universitária da UFPE, 2007. 342 p. ISBN 978-85-7315-417-7.
+              </div>
+            </div>
+            <div class="btn-group">
+              <a href="https://archive.org/details/analise-de-fourier-e-wavelets-de-oliveira-2007" target="_blank" rel="noopener noreferrer" class="btn-access btn-archive">INTERNET ARCHIVE</a>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 03 • 2012–2013</div>
+              <h3>Engenharia de Telecomunicações (Fundamentos da Engenharia de Telecomunicações)</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">DES-UFPE / Iranildo Mendonça, 2012–2013</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">689 p. (602 p. ed. dept.)</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-01-61987-3</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Eletrônica, Engenharia, Telecomunicações</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Engenharia de telecomunicações</strong>: fundamentos da engenharia de telecomunicações. Recife: DES-UFPE; Iranildo Mendonça, 2012–2013. 689 p. ISBN 978-65-01-61987-3.
+              </div>
+            </div>
+            <div class="btn-group">
+              <a href="https://openlibrary.org/verify_human?next=/works/OL16657810W/Engenharia_de_Telecomunica%C3%A7%C3%B5es" target="_blank" rel="noopener noreferrer" class="btn-access btn-openlibrary">Ver openlibrary.org</a>
+              <a href="https://www.amazon.com.br/s?k=9786501619873" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Ver na Amazon Brasil</a>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 04 • 2026</div>
+              <h3>Pharmaceutical Nanotechnology: A Webfestschrift in Honor of Professor Santos-Magalhães</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Clube de Autores, 2026</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">64 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-02-00118-9</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Nanotecnologia, Medicamentos, Ciências Biológicas</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Pharmaceutical nanotechnology</strong>: a Webfestschrift in honor of Professor Santos-Magalhães. 1. ed. Joinville: Clube de Autores, 2026. 64 p. ISBN 978-65-02-00118-9.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/phamaceutical-nanotechnology" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://www.estantevirtual.com.br/livro/phamaceutical-nanotechnology-THR-3952-000" target="_blank" rel="noopener noreferrer" class="btn-access btn-estante">Estante Virtual</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 05 • 2026</div>
+              <h3>Teoria da Informação (e-book: Notas de Aula)</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Clube de Autores, 2026. v. 1</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">939 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-01-99408-6</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Entropia, Informação, Estatística, Engenharia da Computação</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Teoria da informação</strong>: e-book: notas de aula. 1. ed. Joinville: Clube de Autores, 2026. v. 1. 939 p. ISBN 978-65-01-99408-6.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/e-book-notas-de-aula" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://agbook.com.br/livro/e-book-notas-de-aula" target="_blank" rel="noopener noreferrer" class="btn-access btn-agbook">agbook</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- SEÇÃO 2: GENEALOGIA E HISTÓRIA FAMILIAR -->
+      <section id="genealogia" class="category-section">
+        <h2 class="category-title">2. Genealogia e História Familiar <span class="category-count">4 obras</span></h2>
+        <div class="books-grid">
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 06 • 2024</div>
+              <h3>Família Magalhães</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães Pombo</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Clube de Autores, 2024</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">40 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-01-03066-1</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Genealogia, Biografia, Referência</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                POMBO, de Magalhães Brandão; DE OLIVEIRA, Hélio Magalhães. <strong>Família Magalhães</strong>. 1. ed. Joinville: Clube de Autores, 2024. 40 p. ISBN 978-65-01-03066-1.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/familia-magalhaes" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://www.amazon.com.br/s?k=9786501030661" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 07 • 2024</div>
+              <h3>Os Magalhães Porto em Pernambuco: Navegando nos Mares das Descobertas Genealógicas</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Clube de Autores, 2024. v. 1</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">127 p. (118 p. v. ant.)</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-00-27564-3</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Magalhães, Genealogia, Pernambuco</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Os Magalhães Porto em Pernambuco</strong>: navegando nos mares das descobertas genealógicas. 1. ed. Joinville: Clube de Autores, 2024. v. 1. 127 p. ISBN 978-65-00-27564-3.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/os-magalhaes-porto-em-pernambuco" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://www.amazon.com.br/s?k=6500275640" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 08 • 2024</div>
+              <h3>Rodrigues do Nascimento: Genealogia Familiar (Pajeú)</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Clube de Autores, 2024</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">81 p. (77 p. v. ant.)</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-01-05235-9</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Mirandiba, Serra Talhada, Pajeú-Pernambuco, Genealogia</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Rodrigues do Nascimento</strong>: genealogia familiar (Pajeú). 1. ed. Joinville: Clube de Autores, 2024. 81 p. ISBN 978-65-01-05235-9.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/rodrigues-do-nascimento" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://www.amazon.com.br/s?k=9786501052359" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 09 • 2025</div>
+              <h3>Árvore de Costados: Ascendência Direta — Hélio Magalhães de Oliveira</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Clube de Autores, 2025. v. 1</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">135 p. (67 p. ed. comp.)</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-01-32873-7</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Oliveira, Magalhães, Árvores Genealógicas, Genealogia</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Árvore de costados</strong>: ascendência direta — Hélio Magalhães de Oliveira. 1. ed. Joinville: Clube de Autores, 2025. v. 1. 135 p. ISBN 978-65-01-32873-7.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/arvore-de-costados" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://agbook.com.br/livro/arvore-de-costados" target="_blank" rel="noopener noreferrer" class="btn-access btn-agbook">agbook</a>
+              </div>
+              <div class="btn-row">
+                <a href="https://www.amazon.com.br/s?k=650132873X" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+                <a href="https://www.estantevirtual.com.br/livro/arvore-de-costados-GVW-9054-000" target="_blank" rel="noopener noreferrer" class="btn-access btn-estante">Estante Virtual</a>
+              </div>
+              <a href="https://hmdeoliveira.github.io/home/" target="_blank" rel="noopener noreferrer" class="btn-access btn-ed2">LIVRO-VIVO</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- SEÇÃO 3: MÚSICA, COMPOSIÇÕES E OBRAS LÍRICAS -->
+      <section id="musica" class="category-section">
+        <h2 class="category-title">3. Música, Composições e Obras Líricas <span class="category-count">7 obras</span></h2>
+        <div class="books-grid">
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 10 • 2026</div>
+              <h3>Coleção de Músicas — Vol. 1: Obras e Letras</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Joinville: Clube de Autores, 2026</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">40 p. (35 p. v. inic.)</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-02-29485-7</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Música Brasileira, Letras, Poesia, Inteligência Artificial</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Coleção de músicas</strong>: obras e letras. 1. ed. Joinville: Clube de Autores, 2026. v. 1. 40 p. ISBN 978-65-02-29485-7.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/colecao-de-musicas" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://www.amazon.com.br/s?k=9786502294857" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 11 • 2026</div>
+              <h3>Coleção de Músicas — Vol. 2: Obras e Letras</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Joinville: Clube de Autores, 2026</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">49 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-02-36736-0</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Música Brasileira, Acústica e Som, Poesia, Inteligência Artificial</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Coleção de músicas</strong>: obras e letras. 1. ed. Joinville: Clube de Autores, 2026. v. 2. 49 p. ISBN 978-65-02-36736-0.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/obras-e-letras-2026-vol" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://www.amazon.com.br/s?k=9786502367360" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 12 • 2026</div>
+              <h3>Canzoni Italiane (Coleção de Músicas — Vol. 3: Obras e Letras)</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio M. de Oliveira (Elio Magellano D’Olivieri)</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Joinville: Clube de Autores, 2026</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">34 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-02-39716-9</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Música Italiana, Poesia, Álbum Musical, Inteligência Artificial</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães (Elio Magellano D’Olivieri). <strong>Canzoni italiane</strong>: coleção de músicas: obras e letras. 1. ed. Joinville: Clube de Autores, 2026. v. 3. 34 p. ISBN 978-65-02-39716-9.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/canzoni-italiane" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://agbook.com.br/livro/canzoni-italiane" target="_blank" rel="noopener noreferrer" class="btn-access btn-agbook">agbook</a>
+              </div>
+              <a href="https://www.amazon.com.br/s?k=9786502397169" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 13 • 2026</div>
+              <h3>Coleção de Músicas — Vol. 4: Inteligência Artificial</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Joinville: Clube de Autores, 2026</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">59 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-02-44762-8</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Música Brasileira, Inteligência Artificial, Compositores</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+               DE OLIVEIRA, Hélio Magalhães. <strong>Coleção de músicas</strong>: inteligência artificial. 1. ed. Joinville: Clube de Autores, 2026. v. 4. 59 p. ISBN 978-65-02-44762-8.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/colecao-de-musicas-vol-2" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://www.amazon.com.br/s?k=9786502447628" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 14 • 2026</div>
+              <h3>Coleção de Músicas — Vol. 5: Obras e Letras</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Joinville: Clube de Autores, 2026</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">53 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-02-47109-8</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Música Brasileira, Inteligência Artificial, Compositores</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Coleção de músicas</strong>: obras e letras. 1. ed. Joinville: Clube de Autores, 2026. v. 5. 53 p. ISBN 978-65-02-47109-8.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/colecao-de-musicas-vol-3" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://www.amazon.com.br/s?k=9786502471098" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 15 • 2026</div>
+              <h3>Coleção de Músicas — Vol. 6: Obras e Letras</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Joinville: Clube de Autores, 2026</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">41 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-02-55976-5</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Música Brasileira, Acústica e Som, Letras, Inteligência Artificial</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Coleção de músicas</strong>: obras e letras. 1. ed. Joinville: Clube de Autores, 2026. v. 6. 41 p. ISBN 978-65-02-55976-5.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/colecao-de-musicas-vol-6-obras-e-letras" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://www.amazon.com.br/s?k=9786502559765" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 16 • 2026</div>
+              <h3>Cantata Épica aos Navegadores Lusitanos: Ode Sinfônica em Três Movimentos com Prólogo e Epílogo</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Joinville: Clube de Autores, 2026</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">26 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-02-47636-9</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Música, Compositores, História e Mapas, Inteligência Artificial</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Cantata épica aos navegadores lusitanos</strong>: ode sinfônica em três movimentos com prólogo e epílogo. 1. ed. Joinville: Clube de Autores, 2026. 26 p. ISBN 978-65-02-47636-9.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/cantata-epica-aos-navegadores-lusitanos" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://agbook.com.br/livro/cantata-epica-aos-navegadores-lusitanos" target="_blank" rel="noopener noreferrer" class="btn-access btn-agbook">agbook</a>
+              </div>
+              <div class="btn-row">
+                <a href="https://www.amazon.com.br/s?k=9786502476369" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+                <a href="https://www.estantevirtual.com.br/livro/cantata-epica-aos-navegadores-lusitanos-TS5-2034-000" target="_blank" rel="noopener noreferrer" class="btn-access btn-estante">Estante Virtual</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- SEÇÃO 4: POESIA, LITERATURA, RETÓRICA E DISCURSOS -->
+      <section id="literatura" class="category-section">
+        <h2 class="category-title">4. Poesia, Literatura, Retórica e Discursos <span class="category-count">5 obras</span></h2>
+        <div class="books-grid">
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 17 • 2015</div>
+              <h3>Alocuções Panegíricas aos Formandos em Engenharia do Centro de Tecnologia e Geociências da UFPE</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Clube de Autores, 2015. v. 1</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">69 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-01-98840-5</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Discursos, Formaturas, Engenharia, Cerimônias, Educação</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Alocuções panegíricas aos formandos em engenharia do Centro de Tecnologia e Geociências da UFPE</strong>. 1. ed. Joinville: Clube de Autores, 2015. v. 1. 69 p. ISBN 978-65-01-98840-5.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/alocucoes-panegiricas-aos-formandos-em-engenharia-do-centro-de-tecnologia-e-geociencias-da-ufpe" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://www.amazon.com.br/s?k=9786501988405" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 18 • 2026</div>
+              <h3>Coletânea de Percepções Nostálgicas Extemporâneas</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Joinville: Clube de Autores, 2026</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">34 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-02-16398-6</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Poesia, Literatura Nacional</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Coletânea de percepções nostálgicas extemporâneas</strong>. 1. ed. Joinville: Clube de Autores, 2026. 34 p. ISBN 978-65-02-16398-6.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/coletanea-de-percepcoes-nostalgicas-extemporaneas-2" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://www.amazon.com.br/s?k=650216398X" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 19 • 2026</div>
+              <h3>Petit Florilège Luso-Brésilien: Anthologie Personnelle de Poésie Luso-Brésilienne</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Clube de Autores, 2026. v. 1</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">61 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-02-00421-0</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Poesia, Literatura Luso-Brasileira, Francês</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Petit florilège luso-brésilien</strong>: anthologie personnelle de poésie luso-brésilienne. 1. ed. Joinville: Clube de Autores, 2026. v. 1. 61 p. ISBN 978-65-02-00421-0.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/petit-florilege-luso-bresilien" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://agbook.com.br/livro/petit-florilege-luso-bresilien" target="_blank" rel="noopener noreferrer" class="btn-access btn-agbook">agbook</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 20 • 2026</div>
+              <h3>A Tópica: O Labirinto de Mármore e Afeto</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Sandra Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">1. ed. Clube de Autores, 2026</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">94 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-01-95821-7</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Ficção e Romance, Itália, Renascimento, Artes, Literatura</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Sandra Magalhães; DE OLIVEIRA, Hélio Magalhães ed. <strong>A Tópica</strong>: o labirinto de mármore e afeto. 1. ed. Joinville: Clube de Autores, 2026. 94 p. ISBN 978-65-01-95821-7.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/a-topica" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://agbook.com.br/livro/a-topica" target="_blank" rel="noopener noreferrer" class="btn-access btn-agbook">agbook</a>
+              </div>
+              <a href="https://www.amazon.com.br/s?k=6501958210" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 21 • 2026</div>
+              <h3>Arte da Réplica Implacável: O Arsenal Retórico para Silenciar a Arrogância com Civilidade e Estilo</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autores</span> <span class="meta-value">Rafaël R. de O. Magalhães &amp; Hélio M. de Oliveira</span></li>
+                <li><span class="meta-label">Publicação</span> <span class="meta-value">Florilégio da Ironia Erudita, Clube de Autores 2026</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">60 p.</span></li>
+                <li><span class="meta-label">ISBN-13</span> <span class="meta-value isbn-code">978-65-02-55517-0</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Retórica, Ironia Erudita, Estilo, Civilidade</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                MAGALHÃES, Rafaël Rodrigues de Oliveira; DE OLIVEIRA, Hélio Magalhães. <strong>Arte da réplica implacável</strong>: o arsenal retórico para silenciar a arrogância com civilidade e estilo. 1. ed. Joinville: Florilégio da Ironia Erudita, Clube de Autores 2026. 60 p. ISBN 978-65-02-55517-0.
+              </div>
+            </div>
+            <div class="btn-group">
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/a-arte-da-replica-implacavel" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://agbook.com.br/livro/a-arte-da-replica-implacavel" target="_blank" rel="noopener noreferrer" class="btn-access btn-agbook">agbook</a>
+              </div>
+              <div class="btn-row">
+                <a href="https://www.amazon.com.br/s?k=9786502555170" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+                <a href="https://www.skoob.com.br/pt/book/122721790" target="_blank" rel="noopener noreferrer" class="btn-access btn-skoob">Skoob</a>
+              </div>
+              <a href="https://hmdeoliveira.github.io/home/arte-da-replica-implacavel" target="_blank" rel="noopener noreferrer" class="btn-access btn-ed2">Página oficial da obra</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- SEÇÃO 5: LITERATURA INFANTIL (COM EDIÇÕES E LINKS SEPARADOS) -->
+      <section id="infantil" class="category-section">
+        <h2 class="category-title">5. Literatura Infantil <span class="category-count">3 obras (5 edições / ISBNs)</span></h2>
+        <div class="books-grid">
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 22 • 2025–2026</div>
+              <h3>Histórias Infantis: Os Patinhos e o Crocodilo Mau e Outros Contos</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">1ª Edição (2025)</span> <span class="meta-value isbn-code">978-65-01-59757-7</span></li>
+                <li><span class="meta-label">2ª Edição (2026)</span> <span class="meta-value isbn-code">978-65-02-55501-9</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">49 p. (Clube de Autores)</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Literatura Infantil Brasileira, Ficção, Família, Educação de Filhos</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Histórias infantis</strong>: os patinhos e o crocodilo mau e outros contos. 1. ed. Joinville: Clube de Autores, 2025. 49 p. ISBN 978-65-01-59757-7. (2. ed. Joinville: Clube de Autores, 2026. 49 p. ISBN 978-65-02-55501-9).
+              </div>
+            </div>
+            <div class="btn-group">
+              <span class="edition-sublabel">1ª Edição (2025)</span>
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/historias-infantis-10" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://www.estantevirtual.com.br/livro/historias-infantis-JRC-8943-000" target="_blank" rel="noopener noreferrer" class="btn-access btn-estante">Estante Virtual</a>
+              </div>
+
+              <span class="edition-sublabel">2ª Edição (2026)</span>
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/historias-infantis-os-patinhos-e-o-crocodilo-mau-e-outros-contos" target="_blank" rel="noopener noreferrer" class="btn-access btn-ed2">Clube de Autores</a>
+                <a href="https://www.amazon.com.br/s?k=9786502555019" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 23 • 2026</div>
+              <h3>Histórias Infantis: O Besouro Cascudo, o Dragão e o Filho do Ferreiro e Outros Contos</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autor</span> <span class="meta-value">Hélio Magalhães de Oliveira</span></li>
+                <li><span class="meta-label">1ª Edição (2026)</span> <span class="meta-value isbn-code">978-65-01-98278-6</span></li>
+                <li><span class="meta-label">2ª Edição (2026)</span> <span class="meta-value isbn-code">978-65-02-55483-8</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">76 p. (Clube de Autores)</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Literatura Infantil Brasileira, Contos de Fadas e Folclore, Família</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                DE OLIVEIRA, Hélio Magalhães. <strong>Histórias infantis</strong>: o besouro cascudo, o dragão e o filho do ferreiro e outros contos. 1. ed. Joinville: Clube de Autores, 2026. 76 p. ISBN 978-65-01-98278-6. (2. ed. Joinville: Clube de Autores, 2026. 76 p. ISBN 978-65-02-55483-8).
+              </div>
+            </div>
+            <div class="btn-group">
+              <span class="edition-sublabel">1ª Edição (2026)</span>
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/historias-infantis-11" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://www.amazon.com.br/s?k=9786501982786" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+              </div>
+
+              <span class="edition-sublabel">2ª Edição (2026)</span>
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/historias-infantis-o-besouro-cascudo-o-dragao-e-o-filho-do-ferreiro-e-outros-contos" target="_blank" rel="noopener noreferrer" class="btn-access btn-ed2">Clube de Autores</a>
+                <a href="https://www.amazon.com.br/s?k=9786502554838" target="_blank" rel="noopener noreferrer" class="btn-access btn-amazon">Amazon Brasil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="book-card">
+            <div>
+              <div class="book-number">Obra 24 • 2026</div>
+              <h3>Canções Infantis para o livro O Besouro Cascudo, O Dragão e o Filho do Ferreiro e Outros Contos</h3>
+              <ul class="meta-list">
+                <li><span class="meta-label">Autores</span> <span class="meta-value">Wanessa Batista Magalhães; Hélio Magalhães de Oliveira; Mureka AI</span></li>
+                <li><span class="meta-label">1ª Edição (2026)</span> <span class="meta-value isbn-code">978-65-02-55577-4</span></li>
+                <li><span class="meta-label">Páginas</span> <span class="meta-value">51 p. (Clube de Autores)</span></li>
+              </ul>
+              <p class="keywords">Palavras-chave: Brasileira, Música, Musical, Álbum, Inteligência Artificial</p>
+              <div class="abnt-citation">
+                <span class="abnt-label">Referência ABNT (NBR 6023)</span>
+                MAGALHÃES, Wanessa Batista; DE OLIVEIRA, Hélio Magalhães; MUREKA AI. <strong>Canções infantis para o livro O besouro cascudo, o dragão e o filho do ferreiro e outros contos</strong>. 1. ed. Joinville: Clube de Autores, 2026. 51 p. ISBN 978-65-02-55577-4.
+              </div>
+            </div>
+            <div class="btn-group">
+              <span class="edition-sublabel">1ª Edição (2026)</span>
+              <div class="btn-row">
+                <a href="https://clubedeautores.com.br/livro/cancoes-infantis-para-o-livro-o-besouro-cascudo-o-dragao-e-o-filho-do-ferreiro-e-outros-contos" target="_blank" rel="noopener noreferrer" class="btn-access">Clube de Autores</a>
+                <a href="https://agbook.com.br/livro/cancoes-infantis-para-o-livro-o-besouro-cascudo-o-dragao-e-o-filho-do-ferreiro-e-outros-contos" target="_blank" rel="noopener noreferrer" class="btn-access btn-agbook">agbook</a>
+              </div>
+              <a href="https://www.estantevirtual.com.br/livro/cancoes-infantis-para-o-livro-o-besouro-cascudo-o-dragao-e-o-filho-do-ferreiro-e-outros-contos-U15-6697-000" target="_blank" rel="noopener noreferrer" class="btn-access btn-estante">Estante Virtual</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2007–2026 Hélio Magalhães de Oliveira &bull; <a href="https://hmdeoliveira.github.io/home/">hmdeoliveira.github.io/home</a></p>
+    </footer>
+  </div>
+
+</body>
+</html>
