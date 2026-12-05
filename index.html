@@ -318,6 +318,35 @@
       color: #FFFFFF;
     }
 
+    /* Caixa de Destaque: Descendência (Filhos e Netos) */
+    .family-banner {
+      margin-top: 1.2rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--gold-light);
+      border-left: 4px solid var(--gold-accent);
+      border-radius: 6px;
+      padding: 1.4rem 1.8rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem 2.5rem;
+    }
+
+    .family-banner strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .family-banner ul {
+      list-style: none;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
     /* Seção Retrátil: Áreas de Atuação (Menu que se desenrola ao clicar) */
     .areas-section {
       background-color: #F3EFEA;
@@ -480,7 +509,7 @@
         margin-left: auto;
         margin-right: auto;
       }
-      .portals-grid, .accordion-content ul {
+      .portals-grid, .accordion-content ul, .family-banner {
         grid-template-columns: 1fr;
       }
       nav ul {
@@ -503,7 +532,7 @@
           <li><a href="#areas">Áreas de Atuação</a></li>
           <li><a href="https://hmdeoliveira.github.io/home/">Genealogia</a></li>
           <li><a href="https://hmdeoliveira.github.io/myweb/repositorio_academico.html">Ciência</a></li>
-          <li><a href="https://hmdeoliveira.github.io/myweb/books.html">Livros</a></li>
+          <li><a href="https://hmdeoliveira.github.io/home/books.html">Livros</a></li>
         </ul>
       </nav>
     </div>
@@ -566,7 +595,7 @@
       </a>
 
       <!-- Retângulo 3 (Inferior Esquerdo): Obras Publicadas -->
-      <a href="https://hmdeoliveira.github.io/myweb/books.html" class="portal-card">
+      <a href="https://hmdeoliveira.github.io/home/books.html" class="portal-card">
         <div>
           <span class="portal-tag">Obras Publicadas</span>
           <h3>Catálogo de Livros</h3>
@@ -594,6 +623,27 @@
         <span><em>O Arsenal Retórico para Silenciar a Arrogância com Civilidade e Estilo</em> (ISBN 978-65-02-55517-0)</span>
       </div>
       <a href="https://hmdeoliveira.github.io/home/arte-da-replica-implacavel.html">Conhecer a Obra &rarr;</a>
+    </div>
+
+    <!-- Caixa de Destaque: Filhos e Netos -->
+    <div class="family-banner">
+      <div>
+        <strong>Filhos:</strong>
+        <ul>
+          <li>Raquel Roiz Ferreira de Oliveira (Magalhães)</li>
+          <li>Rafaël Rodrigues de Oliveira Magalhães</li>
+          <li>Daniel Rodrigues de Oliveira</li>
+        </ul>
+      </div>
+      <div>
+        <strong>Netos:</strong>
+        <ul>
+          <li>Cecília Magalhães Batista de Oliveira</li>
+          <li>Samuel Lins de Oliveira</li>
+          <li>Leonardo Ferreira Magalhães de Oliveira</li>
+          <li>Lorenzo Ferreira Magalhães de Oliveira</li>
+        </ul>
+      </div>
     </div>
   </section>
 
